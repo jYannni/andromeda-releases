@@ -4,16 +4,16 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Andromeda</title>
         <item>
-            <title>0.2.92</title>
-            <pubDate>Tue, 01 Dec 2026 16:44:23 +0200</pubDate>
+            <title>0.2.93</title>
+            <pubDate>Tue, 01 Dec 2026 20:33:14 +0200</pubDate>
             <link>https://jyannni.github.io/andromeda-releases/</link>
             <sparkle:channel>public-beta</sparkle:channel>
-            <sparkle:version>0.2.92</sparkle:version>
-            <sparkle:shortVersionString>0.2.92</sparkle:shortVersionString>
+            <sparkle:version>0.2.93</sparkle:version>
+            <sparkle:shortVersionString>0.2.93</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <sparkle:releaseNotesLink sparkle:edSignature="Kw1bhu2rHo9X8zvedoyabZgC7vsq5c0snBD2/8rfvMh4JfHdsvtugq4EW1bJv9PiJ02/cNXQR7ndtzfLXRM2Cg==" sparkle:length="3264">https://jyannni.github.io/andromeda-releases/updates/Andromeda-0.2.92-public-beta.md</sparkle:releaseNotesLink>
-            <enclosure url="https://github.com/jYannni/andromeda-releases/releases/download/v0.2.92-public-beta/Andromeda-0.2.92-public-beta.dmg" length="177906129" type="application/octet-stream" sparkle:edSignature="2833DnPqM/B2YQIkpvk0UU8nNWNH4+0Rtmp00OmDdxQvE8dWZCd/AqXDVjrFFespzFjdUyMRJp7EDcscIlFoBA=="></enclosure>
+            <sparkle:releaseNotesLink sparkle:edSignature="ypVGujoSwPtVWt5vs6JQU8LM2RDebI0RPG4HtwhfvyuWxSMpWVKpCHb1W3CaJ0KzNnkUK241g9KsubfQON66AA==" sparkle:length="387">https://jyannni.github.io/andromeda-releases/updates/Andromeda-0.2.93-public-beta.md</sparkle:releaseNotesLink>
+            <enclosure url="https://github.com/jYannni/andromeda-releases/releases/download/v0.2.93-public-beta/Andromeda-0.2.93-public-beta.dmg" length="177880084" type="application/octet-stream" sparkle:edSignature="u+EAJ/bsEyJ6eudxb2SBbQ1nXCZmeocvQMD/om968VkBFQGR9GYEs7JDyX8bCDipUhDlUHxgoNZxE6gDbhekCg=="></enclosure>
         </item>
     <item>
             <title>0.2.71</title>
@@ -28,6 +28,6 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: i6BXcjpjg0payIHhxq4IF1ea2LKVYoE501DEThChgO3TeAqihMxMaBHfbenMlbWohGC4vuYpEJQL4GCqSwAOCA==
-length: 2644
+edSignature: avMShAv/nVPxJtRi0ti/vN6zO18J3YhyFXpoC61hkZqkMPSAibFCwDZoElb1bS89UWPDCWdR5DQDQWsVVtFoAA==
+length: 2643
 -->
