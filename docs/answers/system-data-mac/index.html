@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="What macOS counts as System Data (caches, logs, swap, Time Machine snapshots, simulator runtimes, container disks, AI models), where each lives, sizes measured on one developer Mac, and how to remove it safely.">
+  <meta property="og:title" content="What is System Data on a Mac?">
+  <meta property="og:description" content="What macOS counts as System Data (caches, logs, swap, Time Machine snapshots, simulator runtimes, container disks, AI models), where each lives, sizes measured on one developer Mac, and how to remove it safely.">
+  <meta property="og:url" content="https://andromeda.yankothomson.com/answers/system-data-mac/">
+  <meta property="og:type" content="article">
+  <meta name="theme-color" content="#090910">
+  <title>What is System Data on a Mac? · Andromeda</title>
+  <link rel="canonical" href="https://andromeda.yankothomson.com/answers/system-data-mac/">
+  <link rel="icon" href="../../assets/icon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "What is System Data on a Mac?",
+    "description": "What macOS counts as System Data (caches, logs, swap, Time Machine snapshots, simulator runtimes, container disks, AI models), where each lives, sizes measured on one developer Mac, and how to remove it safely.",
+    "url": "https://andromeda.yankothomson.com/answers/system-data-mac/",
+    "mainEntityOfPage": "https://andromeda.yankothomson.com/answers/system-data-mac/",
+    "inLanguage": "en",
+    "datePublished": "2026-12-01",
+    "dateModified": "2026-12-01",
+    "author": {
+      "@type": "Person",
+      "name": "Yanko Thomson"
+    },
+    "about": {
+      "@type": "OperatingSystem",
+      "name": "macOS"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="nav-wrap">
+    <header class="floating-nav" id="floating-nav" aria-label="Site">
+      <a class="brand" href="../../">
+        <img src="../../assets/icon.png" width="28" height="28" alt="">
+        <span>Andromeda</span>
+      </a>
+      <div class="section-switch" aria-label="Site sections">
+        <a href="../../">Andromeda</a>
+        <a href="../../pro/">Pro for developers</a>
+      </div>
+      <nav class="nav-links" aria-label="Answers">
+        <a href="../system-data-mac/" aria-current="page">System Data</a>
+        <a href="../delete-xcode-simulator-runtimes/">Simulator runtimes</a>
+        <a href="../ollama-lm-studio-model-locations/">Model stores</a>
+      </nav>
+      <div class="nav-end">
+        <a class="btn-compact" href="../../download.html">Download now</a>
+        <button class="nav-menu-btn" type="button" id="nav-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer">
+          <svg class="nav-menu-icon-open" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3.5 6h13M3.5 10h13M3.5 14h13"/></svg>
+          <svg class="nav-menu-icon-close" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg>
+        </button>
+      </div>
+    </header>
+    <nav class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Mobile navigation" hidden>
+      <a href="../../">Andromeda</a>
+      <a href="../../pro/">Pro for developers</a>
+      <a href="../system-data-mac/" aria-current="page">System Data</a>
+      <a href="../delete-xcode-simulator-runtimes/">Simulator runtimes</a>
+      <a href="../ollama-lm-studio-model-locations/">Model stores</a>
+      <a class="mobile-nav-cta" href="../../download.html">Download now</a>
+    </nav>
+  </div>
+
+  <main id="main">
+    <section class="guide-shell answer-shell">
+      <div class="frame-narrow">
+        <article class="answer-article" aria-labelledby="answer-title">
+          <p class="guide-category">Answers · Measured on one developer Mac, 1 December 2026</p>
+          <h1 class="guide-title" id="answer-title">What is System Data on a Mac?</h1>
+          <div class="answer-direct">
+            <p>System Data is the part of the bar in System Settings › General › Storage that macOS doesn’t file under a named category such as Applications, Documents or Photos. It is mostly caches, logs, temporary files, swap, local Time Machine snapshots, and the stores that developer and AI tools keep in hidden folders: simulator runtimes, container disks and downloaded models. macOS clears or rebuilds much of it on its own; the large items are removed with the tool that made them, not by deleting folders under <code>/System</code> or <code>/private</code>.</p>
+          </div>
+
+          <div class="guide-sections">
+            <section class="guide-block" aria-labelledby="what-title">
+              <h2 id="what-title">What macOS counts in System Data</h2>
+              <p>Apple doesn’t publish a full list. These are the items that usually make it up, where they live, and what clears them.</p>
+              <ul class="answer-list">
+                <li><strong>App and system caches.</strong> <code>~/Library/Caches</code> and <code>/Library/Caches</code>. Apps rebuild their caches the next time they need them.</li>
+                <li><strong>Temporary files.</strong> <code>/private/var/folders</code>. Many are in use while the Mac is running; a restart clears the temporary files, while some caches stay.</li>
+                <li><strong>Logs and crash reports.</strong> <code>~/Library/Logs</code>, plus the unified log in <code>/private/var/db/diagnostics</code>, which macOS rotates on its own.</li>
+                <li><strong>Swap and sleep image.</strong> <code>/System/Volumes/VM</code>. macOS uses swap files as extra memory when apps need more than the Mac’s RAM. A restart clears them.</li>
+                <li><strong>Local Time Machine snapshots.</strong> They have no folder you can open. macOS removes them on its own, usually after about 24 hours, or sooner when space runs low.</li>
+                <li><strong>Simulator runtimes.</strong> <code>/System/Library/AssetsV2/com_apple_MobileAsset_iOSSimulatorRuntime</code> and <code>/Library/Developer/CoreSimulator</code>. Each iOS version Xcode downloads is a separate disk image; on the Mac measured below, five of them took 39.2 GB.</li>
+                <li><strong>Container disks.</strong> Docker Desktop keeps every image, container and volume in one file, <code>~/Library/Containers/com.docker.docker/Data/vms/0/data/Docker.raw</code>; OrbStack does the same in <code>~/.orbstack/data/data.img</code>.</li>
+                <li><strong>Downloaded AI models.</strong> <code>~/.cache/huggingface/hub</code>, <code>~/.ollama/models</code> and <code>~/.lmstudio/models</code>. A single model can take many GB.</li>
+                <li><strong>macOS update files.</strong> <code>/Library/Updates</code> and update snapshots, which macOS holds until a pending update finishes or is cancelled.</li>
+              </ul>
+              <p>Purgeable space is separate: Storage settings counts it as available, not as System Data.</p>
+            </section>
+
+            <section class="guide-block" aria-labelledby="measured-title">
+              <h2 id="measured-title">Measured on one developer Mac</h2>
+              <p class="answer-measured">Measured on 1 December 2026, macOS 27.3, Xcode 27.2, Apple M4 Pro. Sizes from <code>du -sh</code> unless the row names another command; runtime counts per folder from <code>xcrun simctl runtime list -j</code>.</p>
+              <div class="answer-table-wrap">
+                <table class="answer-table">
+                  <thead>
+                    <tr><th scope="col">What</th><th scope="col">Size</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">iOS simulator runtimes, 5 disk images (<code>xcrun simctl runtime list</code>)</th><td>39.2 GB</td></tr>
+                    <tr><th scope="row">Folder holding 4 of them, <code>/System/Library/AssetsV2/com_apple_MobileAsset_iOSSimulatorRuntime</code></th><td>39 GB</td></tr>
+                    <tr><th scope="row">Folder holding 1 of them, <code>/Library/Developer/CoreSimulator/Cryptex/Images</code></th><td>8.2 GB</td></tr>
+                    <tr><th scope="row">Hugging Face cache, <code>~/.cache/huggingface/hub</code>, 26 model repos, linked to an external drive</th><td>81 GB</td></tr>
+                    <tr><th scope="row">Ollama default folder, <code>~/.ollama/models</code></th><td>0 B</td></tr>
+                    <tr><th scope="row">Ollama models in the folder <code>OLLAMA_MODELS</code> was set to for the Ollama server process, on an external drive</th><td>24 GB</td></tr>
+                    <tr><th scope="row">LM Studio, <code>~/.lmstudio/models</code></th><td>Not measured (not installed)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="answer-note">The two folder sizes from <code>du</code> add up to more than simctl’s 39.2 GB because <code>du</code> and <code>simctl</code> count space differently. Read 39.2 GB as the runtime total and the folder sizes as where the runtimes live. The Ollama models on the external drive don’t count toward this Mac’s System Data. The System Data total that Storage settings showed on the day wasn’t recorded.</p>
+            </section>
+
+            <section class="guide-block" aria-labelledby="remove-title">
+              <h2 id="remove-title">How to remove it safely</h2>
+              <ul class="answer-list">
+                <li><strong>Leave system folders to macOS.</strong> Don’t delete files in <code>/System</code>, <code>/private/var</code> or <code>/System/Volumes/VM</code> by hand. macOS manages them, and most are protected anyway.</li>
+                <li><strong>Restart.</strong> It clears swap and the temporary files in <code>/private/var/folders</code>.</li>
+                <li><strong>Check Time Machine snapshots.</strong> <code>tmutil listlocalsnapshots /</code> lists them. They go on their own, so most of the time you can leave them.</li>
+                <li><strong>App caches.</strong> Quit the app, then move its folder in <code>~/Library/Caches</code> to the Trash. The app rebuilds it, though the first launch afterwards can be slower.</li>
+                <li><strong>Container disks.</strong> Remove images, containers and volumes inside Docker Desktop or OrbStack. Don’t delete the disk image file: it is the whole store.</li>
+                <li><strong>Simulator runtimes and Xcode folders.</strong> See <a href="../delete-xcode-simulator-runtimes/">how to delete Xcode simulator runtimes safely</a>.</li>
+                <li><strong>AI models.</strong> See <a href="../ollama-lm-studio-model-locations/">where Ollama, LM Studio and Hugging Face store models</a>, and remove them with each tool’s own command.</li>
+              </ul>
+<pre class="answer-pre"><code># list local Time Machine snapshots on the startup disk
+tmutil listlocalsnapshots /</code></pre>
+            </section>
+
+            <section class="guide-block" aria-labelledby="andromeda-title">
+              <h2 id="andromeda-title">What Andromeda shows</h2>
+              <p>Andromeda splits System Data into the items above, with each one’s size, what it is, and whether it can go to the Trash, needs the owning tool’s command, or belongs to macOS. <a href="../../download.html">Download the free beta</a>.</p>
+            </section>
+          </div>
+
+          <nav class="answer-related" aria-labelledby="related-title">
+            <h2 id="related-title">Related</h2>
+            <ul>
+            <li><a href="../delete-xcode-simulator-runtimes/">How to delete Xcode simulator runtimes safely</a></li>
+            <li><a href="../ollama-lm-studio-model-locations/">Where do Ollama, LM Studio and Hugging Face store models on a Mac?</a></li>
+            <li><a href="../../pro/">Andromeda Pro for developers: simulators, Xcode caches and local models in one list</a></li>
+            </ul>
+          </nav>
+        </article>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <div class="closing-field">
+      <footer class="frame-footer">
+        <div class="footer-plate">
+          <div class="footer-grid">
+            <div class="footer-identity">
+              <a class="brand" href="../../">
+                <img src="../../assets/icon.png" width="34" height="34" alt="">
+                <span>Andromeda</span>
+              </a>
+              <p class="footer-summary">Storage, explained. Measure what fills your Mac, track what changed, and tidy folders or archive drives with reversible plans.</p>
+              <svg class="svg-defs-hidden" width="0" height="0" aria-hidden="true">
+                <defs>
+                  <linearGradient id="andromeda-brand-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#4f9eff"/>
+                    <stop offset="56%" stop-color="#968aea"/>
+                    <stop offset="100%" stop-color="#c9c2ff"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+              <div class="footer-social" aria-label="Social media">
+                <!-- SOCIAL: add X / LinkedIn profile URLs here when ready -->
+                <a class="footer-social-link" href="https://www.facebook.com/Andromeda.macOS" target="_blank" rel="noopener noreferrer" aria-label="Andromeda on Facebook" title="Facebook">
+                  <svg class="is-fill" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+                </a>
+                <a class="footer-social-link" href="https://www.instagram.com/andromeda.macos" target="_blank" rel="noopener noreferrer" aria-label="Andromeda on Instagram" title="Instagram">
+                  <svg class="is-stroke" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="ig-dot" cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none"/></svg>
+                </a>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="footer-col-title">Product</h3>
+              <ul class="footer-list">
+                <li><a href="../../#preview">Interface preview</a></li>
+                <li><a href="../../#capabilities">Capabilities</a></li>
+                <li><a href="../../#safety">Safety</a></li>
+                <li><a href="../../guide.html">Guide</a></li>
+                <li><a href="../../#faq">FAQ</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="footer-col-title">Download &amp; Legal</h3>
+              <ul class="footer-list">
+                <li><a href="../../download.html">Download</a></li>
+                <li><a href="../../download.html#pricing">Pricing</a></li>
+                <li><a href="../../pro/">Pro for developers</a></li>
+                <li><a href="../system-data-mac/">Answers</a></li>
+                <li><button class="footer-link-btn" type="button" data-legal-open="privacy">Privacy Policy</button></li>
+                <li><button class="footer-link-btn" type="button" data-legal-open="terms">Terms &amp; Conditions</button></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <!-- Legal Modal (Privacy Policy & Terms & Conditions) -->
+  <div class="modal-backdrop" id="legal-modal" hidden role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <div class="tier-kicker" id="legal-modal-kicker">Andromeda Legal</div>
+          <h2 class="modal-title" id="legal-modal-title">Privacy Policy</h2>
+        </div>
+        <button class="modal-close" type="button" id="legal-modal-close" aria-label="Close">✕</button>
+      </div>
+      <div id="legal-modal-body" class="modal-note"></div>
+      <button class="btn-primary" type="button" id="legal-modal-done">Close</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      /* Mobile nav drawer */
+      const navMenuBtn = document.getElementById('nav-menu-btn');
+      const mobileNavDrawer = document.getElementById('mobile-nav-drawer');
+
+      if (navMenuBtn && mobileNavDrawer) {
+        navMenuBtn.addEventListener('click', () => {
+          const open = navMenuBtn.getAttribute('aria-expanded') === 'true';
+          navMenuBtn.setAttribute('aria-expanded', String(!open));
+          mobileNavDrawer.hidden = open;
+        });
+        mobileNavDrawer.querySelectorAll('a').forEach((a) => {
+          a.addEventListener('click', () => {
+            navMenuBtn.setAttribute('aria-expanded', 'false');
+            mobileNavDrawer.hidden = true;
+          });
+        });
+      }
+
+      /* Legal Modal (Privacy Policy & Terms & Conditions) */
+      const legalModal = document.getElementById('legal-modal');
+      const legalTitle = document.getElementById('legal-modal-title');
+      const legalBody = document.getElementById('legal-modal-body');
+      const legalDocs = {
+        privacy: {
+          title: 'Privacy Policy',
+          body: 'Andromeda performs all disk scanning, duplicate matching, OCR content indexing, folder organization, and drive cataloging locally on your Mac. The application contains no usage analytics, telemetry, or crash-reporting trackers, and never uploads filenames or folder structures. Andromeda itself collects no personal data.'
+        },
+        terms: {
+          title: 'Terms & Conditions',
+          body: 'Andromeda is free during the beta. At 1.0 a Personal licence costs $9.99 once for up to 3 Macs; anyone who installs before 1.0 gets that licence free. The software is provided as-is as a signed, notarized macOS application.'
+        }
+      };
+
+      function closeLegal() {
+        if (legalModal) legalModal.hidden = true;
+      }
+
+      document.querySelectorAll('[data-legal-open]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const doc = legalDocs[btn.getAttribute('data-legal-open')];
+          if (!doc || !legalModal) return;
+          legalTitle.textContent = doc.title;
+          legalBody.textContent = doc.body;
+          legalModal.hidden = false;
+        });
+      });
+
+      const legalClose = document.getElementById('legal-modal-close');
+      const legalDone = document.getElementById('legal-modal-done');
+      if (legalClose) legalClose.addEventListener('click', closeLegal);
+      if (legalDone) legalDone.addEventListener('click', closeLegal);
+      if (legalModal) {
+        legalModal.addEventListener('click', (e) => {
+          if (e.target === legalModal) closeLegal();
+        });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && legalModal && !legalModal.hidden) closeLegal();
+      });
+    })();
+  </script>
+</body>
+</html>

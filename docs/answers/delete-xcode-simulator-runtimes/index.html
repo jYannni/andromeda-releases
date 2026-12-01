@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="List and delete Xcode simulator runtimes with xcrun simctl or Xcode Settings › Components, clear unavailable simulators, and what is safe to Trash (DerivedData, caches), with sizes measured on one developer Mac.">
+  <meta property="og:title" content="How to delete Xcode simulator runtimes safely">
+  <meta property="og:description" content="List and delete Xcode simulator runtimes with xcrun simctl or Xcode Settings › Components, clear unavailable simulators, and what is safe to Trash (DerivedData, caches), with sizes measured on one developer Mac.">
+  <meta property="og:url" content="https://andromeda.yankothomson.com/answers/delete-xcode-simulator-runtimes/">
+  <meta property="og:type" content="article">
+  <meta name="theme-color" content="#090910">
+  <title>How to delete Xcode simulator runtimes safely · Andromeda</title>
+  <link rel="canonical" href="https://andromeda.yankothomson.com/answers/delete-xcode-simulator-runtimes/">
+  <link rel="icon" href="../../assets/icon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "How to delete Xcode simulator runtimes safely",
+    "description": "List and delete Xcode simulator runtimes with xcrun simctl or Xcode Settings › Components, clear unavailable simulators, and what is safe to Trash (DerivedData, caches), with sizes measured on one developer Mac.",
+    "url": "https://andromeda.yankothomson.com/answers/delete-xcode-simulator-runtimes/",
+    "mainEntityOfPage": "https://andromeda.yankothomson.com/answers/delete-xcode-simulator-runtimes/",
+    "inLanguage": "en",
+    "datePublished": "2026-12-01",
+    "dateModified": "2026-12-01",
+    "author": {
+      "@type": "Person",
+      "name": "Yanko Thomson"
+    },
+    "about": {
+      "@type": "OperatingSystem",
+      "name": "macOS"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="nav-wrap">
+    <header class="floating-nav" id="floating-nav" aria-label="Site">
+      <a class="brand" href="../../">
+        <img src="../../assets/icon.png" width="28" height="28" alt="">
+        <span>Andromeda</span>
+      </a>
+      <div class="section-switch" aria-label="Site sections">
+        <a href="../../">Andromeda</a>
+        <a href="../../pro/">Pro for developers</a>
+      </div>
+      <nav class="nav-links" aria-label="Answers">
+        <a href="../system-data-mac/">System Data</a>
+        <a href="../delete-xcode-simulator-runtimes/" aria-current="page">Simulator runtimes</a>
+        <a href="../ollama-lm-studio-model-locations/">Model stores</a>
+      </nav>
+      <div class="nav-end">
+        <a class="btn-compact" href="../../download.html">Download now</a>
+        <button class="nav-menu-btn" type="button" id="nav-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer">
+          <svg class="nav-menu-icon-open" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3.5 6h13M3.5 10h13M3.5 14h13"/></svg>
+          <svg class="nav-menu-icon-close" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg>
+        </button>
+      </div>
+    </header>
+    <nav class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Mobile navigation" hidden>
+      <a href="../../">Andromeda</a>
+      <a href="../../pro/">Pro for developers</a>
+      <a href="../system-data-mac/">System Data</a>
+      <a href="../delete-xcode-simulator-runtimes/" aria-current="page">Simulator runtimes</a>
+      <a href="../ollama-lm-studio-model-locations/">Model stores</a>
+      <a class="mobile-nav-cta" href="../../download.html">Download now</a>
+    </nav>
+  </div>
+
+  <main id="main">
+    <section class="guide-shell answer-shell">
+      <div class="frame-narrow">
+        <article class="answer-article" aria-labelledby="answer-title">
+          <p class="guide-category">Answers · Measured on one developer Mac, 1 December 2026</p>
+          <h1 class="guide-title" id="answer-title">How to delete Xcode simulator runtimes safely</h1>
+          <div class="answer-direct">
+            <p>Run <code>xcrun simctl runtime list</code> to see each simulator runtime and the total size, then remove the ones you no longer test on in Xcode › Settings › Components, or with <code>xcrun simctl runtime delete &lt;identifier&gt;</code>. <code>xcrun simctl delete unavailable</code> removes simulator devices the current Xcode SDK no longer supports. DerivedData and the simulator caches are safe to move to the Trash: Xcode and the simulator rebuild them.</p>
+          </div>
+
+          <div class="guide-sections">
+            <section class="guide-block" aria-labelledby="where-title">
+              <h2 id="where-title">Where runtimes and Xcode files live</h2>
+              <ul class="answer-list">
+                <li><strong>Runtimes downloaded as system assets.</strong> <code>/System/Library/AssetsV2/com_apple_MobileAsset_iOSSimulatorRuntime</code>. This folder is protected: Finder and other apps can’t remove files in it.</li>
+                <li><strong>Runtime disk images.</strong> <code>/Library/Developer/CoreSimulator/Images</code> and <code>/Library/Developer/CoreSimulator/Cryptex/Images</code>.</li>
+                <li><strong>Simulator devices.</strong> <code>~/Library/Developer/CoreSimulator/Devices</code>, one folder per simulated iPhone, iPad or Apple Watch, with its apps and data.</li>
+                <li><strong>Simulator caches.</strong> <code>~/Library/Developer/CoreSimulator/Caches</code>.</li>
+                <li><strong>DerivedData.</strong> <code>~/Library/Developer/Xcode/DerivedData</code>, build products and indexes for your projects.</li>
+                <li><strong>Device support files.</strong> <code>~/Library/Developer/Xcode/iOS DeviceSupport</code>, one folder per OS version of each device you’ve connected.</li>
+                <li><strong>Archives.</strong> <code>~/Library/Developer/Xcode/Archives</code>, builds you made for distribution.</li>
+              </ul>
+            </section>
+
+            <section class="guide-block" aria-labelledby="commands-title">
+              <h2 id="commands-title">Commands</h2>
+              <p>From <code>xcrun simctl help runtime</code> and <code>xcrun simctl help delete</code> in Xcode 27.2.</p>
+<pre class="answer-pre"><code># list runtime disk images and their total size
+xcrun simctl runtime list
+
+# show what would be deleted, then delete one runtime
+xcrun simctl runtime delete &lt;identifier&gt; --dry-run
+xcrun simctl runtime delete &lt;identifier&gt;
+
+# delete runtimes not used in the past 90 days, or ones a newer version replaces
+xcrun simctl runtime delete --notUsedSinceDays 90 --dry-run
+xcrun simctl runtime delete --outdated --dry-run
+
+# delete simulator devices the current Xcode SDK doesn't support
+xcrun simctl delete unavailable</code></pre>
+              <p>The identifier is the UUID after each runtime in <code>xcrun simctl runtime list</code>. Deleting a runtime shuts down any booted simulators that use it first. Drop <code>--dry-run</code> once the list is what you expect.</p>
+            </section>
+
+            <section class="guide-block" aria-labelledby="measured-title">
+              <h2 id="measured-title">Measured on one developer Mac</h2>
+              <p class="answer-measured">Measured on 1 December 2026, macOS 27.3, Xcode 27.2, Apple M4 Pro. Sizes from <code>du -sh</code> unless the row names another command; runtime counts per folder from <code>xcrun simctl runtime list -j</code>.</p>
+              <div class="answer-table-wrap">
+                <table class="answer-table">
+                  <thead>
+                    <tr><th scope="col">What</th><th scope="col">Size</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">iOS simulator runtimes, 5 disk images (<code>xcrun simctl runtime list</code>)</th><td>39.2 GB</td></tr>
+                    <tr><th scope="row">Folder holding 4 of them, <code>/System/Library/AssetsV2/com_apple_MobileAsset_iOSSimulatorRuntime</code></th><td>39 GB</td></tr>
+                    <tr><th scope="row">Folder holding 1 of them, <code>/Library/Developer/CoreSimulator/Cryptex/Images</code></th><td>8.2 GB</td></tr>
+                    <tr><th scope="row">Unavailable simulator devices (<code>xcrun simctl list devices unavailable</code>)</th><td>None found</td></tr>
+                    <tr><th scope="row">Simulator devices, <code>~/Library/Developer/CoreSimulator/Devices</code></th><td>5.8 GB</td></tr>
+                    <tr><th scope="row">Simulator caches, <code>~/Library/Developer/CoreSimulator/Caches</code></th><td>0 B</td></tr>
+                    <tr><th scope="row">DerivedData, <code>~/Library/Developer/Xcode/DerivedData</code></th><td>5.2 GB</td></tr>
+                    <tr><th scope="row">Device support, <code>~/Library/Developer/Xcode/iOS DeviceSupport</code></th><td>12 GB</td></tr>
+                    <tr><th scope="row">Archives, <code>~/Library/Developer/Xcode/Archives</code></th><td>29 MB</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="answer-note">The two runtime folder sizes from <code>du</code> add up to more than simctl’s 39.2 GB because <code>du</code> and <code>simctl</code> count space differently. Read 39.2 GB as the runtime total and the folder sizes as where the runtimes live.</p>
+            </section>
+
+            <section class="guide-block" aria-labelledby="remove-title">
+              <h2 id="remove-title">How to remove them safely</h2>
+              <ul class="answer-list">
+                <li><strong>Runtimes: start in Xcode.</strong> Xcode › Settings › Components lists the runtimes Xcode manages; remove the versions you no longer test on there, or with <code>xcrun simctl runtime delete</code> after a <code>--dry-run</code>. You can download a runtime again from the same Components pane.</li>
+                <li><strong>Runtimes Xcode no longer lists.</strong> Some runtimes in the system assets folder can be orphans that Xcode doesn’t show and can’t remove. Apple’s only supported fix for those is a clean reinstall. Don’t try to delete them by hand.</li>
+                <li><strong>Unavailable devices.</strong> <code>xcrun simctl delete unavailable</code> deletes only devices the current Xcode SDK doesn’t support. Deleting a device deletes its apps and data.</li>
+                <li><strong>DerivedData.</strong> Quit Xcode, then move the folder to the Trash. Xcode rebuilds it on the next build, which takes longer than usual.</li>
+                <li><strong>Simulator caches.</strong> Move them to the Trash; the simulator rebuilds them when it needs them.</li>
+                <li><strong>Device support files.</strong> Move the OS versions you no longer debug on to the Trash. Xcode copies them again the next time you connect a device running that version.</li>
+                <li><strong>Archives: with care.</strong> Each archive holds the debug symbols you need to read crash reports from that build, and Xcode can’t recreate it. Keep the archives of builds people still run.</li>
+              </ul>
+            </section>
+
+            <section class="guide-block" aria-labelledby="andromeda-title">
+              <h2 id="andromeda-title">What Andromeda shows</h2>
+              <p>Andromeda shows the runtimes in the system assets folder and in <code>/Library/Developer/CoreSimulator/Images</code>, plus simulator devices, simulator caches, DerivedData, device support files and Archives, each with its size. It doesn’t cover <code>/Library/Developer/CoreSimulator/Cryptex/Images</code> yet, so runtimes stored there don’t appear. It moves DerivedData, simulator caches and device support files to the Trash, runs <code>xcrun simctl delete unavailable</code> for unavailable devices, and for runtimes points you to Xcode › Settings › Components; it can’t remove the runtimes in the system assets folder. All of this is free in the beta; the <a href="../../pro/">Pro for developers</a> page has the rest.</p>
+            </section>
+          </div>
+
+          <nav class="answer-related" aria-labelledby="related-title">
+            <h2 id="related-title">Related</h2>
+            <ul>
+            <li><a href="../system-data-mac/">What is System Data on a Mac?</a></li>
+            <li><a href="../ollama-lm-studio-model-locations/">Where do Ollama, LM Studio and Hugging Face store models on a Mac?</a></li>
+            <li><a href="../../pro/">Andromeda Pro for developers: simulators, Xcode caches and local models in one list</a></li>
+            </ul>
+          </nav>
+        </article>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <div class="closing-field">
+      <footer class="frame-footer">
+        <div class="footer-plate">
+          <div class="footer-grid">
+            <div class="footer-identity">
+              <a class="brand" href="../../">
+                <img src="../../assets/icon.png" width="34" height="34" alt="">
+                <span>Andromeda</span>
+              </a>
+              <p class="footer-summary">Storage, explained. Measure what fills your Mac, track what changed, and tidy folders or archive drives with reversible plans.</p>
+              <svg class="svg-defs-hidden" width="0" height="0" aria-hidden="true">
+                <defs>
+                  <linearGradient id="andromeda-brand-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#4f9eff"/>
+                    <stop offset="56%" stop-color="#968aea"/>
+                    <stop offset="100%" stop-color="#c9c2ff"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+              <div class="footer-social" aria-label="Social media">
+                <!-- SOCIAL: add X / LinkedIn profile URLs here when ready -->
+                <a class="footer-social-link" href="https://www.facebook.com/Andromeda.macOS" target="_blank" rel="noopener noreferrer" aria-label="Andromeda on Facebook" title="Facebook">
+                  <svg class="is-fill" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+                </a>
+                <a class="footer-social-link" href="https://www.instagram.com/andromeda.macos" target="_blank" rel="noopener noreferrer" aria-label="Andromeda on Instagram" title="Instagram">
+                  <svg class="is-stroke" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="ig-dot" cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none"/></svg>
+                </a>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="footer-col-title">Product</h3>
+              <ul class="footer-list">
+                <li><a href="../../#preview">Interface preview</a></li>
+                <li><a href="../../#capabilities">Capabilities</a></li>
+                <li><a href="../../#safety">Safety</a></li>
+                <li><a href="../../guide.html">Guide</a></li>
+                <li><a href="../../#faq">FAQ</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="footer-col-title">Download &amp; Legal</h3>
+              <ul class="footer-list">
+                <li><a href="../../download.html">Download</a></li>
+                <li><a href="../../download.html#pricing">Pricing</a></li>
+                <li><a href="../../pro/">Pro for developers</a></li>
+                <li><a href="../system-data-mac/">Answers</a></li>
+                <li><button class="footer-link-btn" type="button" data-legal-open="privacy">Privacy Policy</button></li>
+                <li><button class="footer-link-btn" type="button" data-legal-open="terms">Terms &amp; Conditions</button></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <!-- Legal Modal (Privacy Policy & Terms & Conditions) -->
+  <div class="modal-backdrop" id="legal-modal" hidden role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <div class="tier-kicker" id="legal-modal-kicker">Andromeda Legal</div>
+          <h2 class="modal-title" id="legal-modal-title">Privacy Policy</h2>
+        </div>
+        <button class="modal-close" type="button" id="legal-modal-close" aria-label="Close">✕</button>
+      </div>
+      <div id="legal-modal-body" class="modal-note"></div>
+      <button class="btn-primary" type="button" id="legal-modal-done">Close</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      /* Mobile nav drawer */
+      const navMenuBtn = document.getElementById('nav-menu-btn');
+      const mobileNavDrawer = document.getElementById('mobile-nav-drawer');
+
+      if (navMenuBtn && mobileNavDrawer) {
+        navMenuBtn.addEventListener('click', () => {
+          const open = navMenuBtn.getAttribute('aria-expanded') === 'true';
+          navMenuBtn.setAttribute('aria-expanded', String(!open));
+          mobileNavDrawer.hidden = open;
+        });
+        mobileNavDrawer.querySelectorAll('a').forEach((a) => {
+          a.addEventListener('click', () => {
+            navMenuBtn.setAttribute('aria-expanded', 'false');
+            mobileNavDrawer.hidden = true;
+          });
+        });
+      }
+
+      /* Legal Modal (Privacy Policy & Terms & Conditions) */
+      const legalModal = document.getElementById('legal-modal');
+      const legalTitle = document.getElementById('legal-modal-title');
+      const legalBody = document.getElementById('legal-modal-body');
+      const legalDocs = {
+        privacy: {
+          title: 'Privacy Policy',
+          body: 'Andromeda performs all disk scanning, duplicate matching, OCR content indexing, folder organization, and drive cataloging locally on your Mac. The application contains no usage analytics, telemetry, or crash-reporting trackers, and never uploads filenames or folder structures. Andromeda itself collects no personal data.'
+        },
+        terms: {
+          title: 'Terms & Conditions',
+          body: 'Andromeda is free during the beta. At 1.0 a Personal licence costs $9.99 once for up to 3 Macs; anyone who installs before 1.0 gets that licence free. The software is provided as-is as a signed, notarized macOS application.'
+        }
+      };
+
+      function closeLegal() {
+        if (legalModal) legalModal.hidden = true;
+      }
+
+      document.querySelectorAll('[data-legal-open]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const doc = legalDocs[btn.getAttribute('data-legal-open')];
+          if (!doc || !legalModal) return;
+          legalTitle.textContent = doc.title;
+          legalBody.textContent = doc.body;
+          legalModal.hidden = false;
+        });
+      });
+
+      const legalClose = document.getElementById('legal-modal-close');
+      const legalDone = document.getElementById('legal-modal-done');
+      if (legalClose) legalClose.addEventListener('click', closeLegal);
+      if (legalDone) legalDone.addEventListener('click', closeLegal);
+      if (legalModal) {
+        legalModal.addEventListener('click', (e) => {
+          if (e.target === legalModal) closeLegal();
+        });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && legalModal && !legalModal.hidden) closeLegal();
+      });
+    })();
+  </script>
+</body>
+</html>

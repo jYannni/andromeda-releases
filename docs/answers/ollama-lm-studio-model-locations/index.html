@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Where Ollama (~/.ollama/models), LM Studio (~/.lmstudio/models) and Hugging Face (~/.cache/huggingface/hub) keep models on a Mac, how to move them, how to remove models with each tool, and sizes measured on one developer Mac.">
+  <meta property="og:title" content="Where do Ollama, LM Studio and Hugging Face store models on a Mac?">
+  <meta property="og:description" content="Where Ollama (~/.ollama/models), LM Studio (~/.lmstudio/models) and Hugging Face (~/.cache/huggingface/hub) keep models on a Mac, how to move them, how to remove models with each tool, and sizes measured on one developer Mac.">
+  <meta property="og:url" content="https://andromeda.yankothomson.com/answers/ollama-lm-studio-model-locations/">
+  <meta property="og:type" content="article">
+  <meta name="theme-color" content="#090910">
+  <title>Where do Ollama, LM Studio and Hugging Face store models on a Mac? · Andromeda</title>
+  <link rel="canonical" href="https://andromeda.yankothomson.com/answers/ollama-lm-studio-model-locations/">
+  <link rel="icon" href="../../assets/icon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Where do Ollama, LM Studio and Hugging Face store models on a Mac?",
+    "description": "Where Ollama (~/.ollama/models), LM Studio (~/.lmstudio/models) and Hugging Face (~/.cache/huggingface/hub) keep models on a Mac, how to move them, how to remove models with each tool, and sizes measured on one developer Mac.",
+    "url": "https://andromeda.yankothomson.com/answers/ollama-lm-studio-model-locations/",
+    "mainEntityOfPage": "https://andromeda.yankothomson.com/answers/ollama-lm-studio-model-locations/",
+    "inLanguage": "en",
+    "datePublished": "2026-12-01",
+    "dateModified": "2026-12-01",
+    "author": {
+      "@type": "Person",
+      "name": "Yanko Thomson"
+    },
+    "about": {
+      "@type": "OperatingSystem",
+      "name": "macOS"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="nav-wrap">
+    <header class="floating-nav" id="floating-nav" aria-label="Site">
+      <a class="brand" href="../../">
+        <img src="../../assets/icon.png" width="28" height="28" alt="">
+        <span>Andromeda</span>
+      </a>
+      <div class="section-switch" aria-label="Site sections">
+        <a href="../../">Andromeda</a>
+        <a href="../../pro/">Pro for developers</a>
+      </div>
+      <nav class="nav-links" aria-label="Answers">
+        <a href="../system-data-mac/">System Data</a>
+        <a href="../delete-xcode-simulator-runtimes/">Simulator runtimes</a>
+        <a href="../ollama-lm-studio-model-locations/" aria-current="page">Model stores</a>
+      </nav>
+      <div class="nav-end">
+        <a class="btn-compact" href="../../download.html">Download now</a>
+        <button class="nav-menu-btn" type="button" id="nav-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer">
+          <svg class="nav-menu-icon-open" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3.5 6h13M3.5 10h13M3.5 14h13"/></svg>
+          <svg class="nav-menu-icon-close" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg>
+        </button>
+      </div>
+    </header>
+    <nav class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Mobile navigation" hidden>
+      <a href="../../">Andromeda</a>
+      <a href="../../pro/">Pro for developers</a>
+      <a href="../system-data-mac/">System Data</a>
+      <a href="../delete-xcode-simulator-runtimes/">Simulator runtimes</a>
+      <a href="../ollama-lm-studio-model-locations/" aria-current="page">Model stores</a>
+      <a class="mobile-nav-cta" href="../../download.html">Download now</a>
+    </nav>
+  </div>
+
+  <main id="main">
+    <section class="guide-shell answer-shell">
+      <div class="frame-narrow">
+        <article class="answer-article" aria-labelledby="answer-title">
+          <p class="guide-category">Answers · Measured on one developer Mac, 1 December 2026</p>
+          <h1 class="guide-title" id="answer-title">Where do Ollama, LM Studio and Hugging Face store models on a Mac?</h1>
+          <div class="answer-direct">
+            <p>Ollama keeps models in <code>~/.ollama/models</code>, LM Studio in <code>~/.lmstudio/models</code>, and Hugging Face tools in <code>~/.cache/huggingface/hub</code>. Each location can be moved: <code>OLLAMA_MODELS</code> for Ollama, the models folder setting in LM Studio’s My Models, and <code>HF_HOME</code> or <code>HF_HUB_CACHE</code> for Hugging Face. Each app downloads its own copy into its own folder, so a model you use in two of them takes space twice.</p>
+          </div>
+
+          <div class="guide-sections">
+            <section class="guide-block" aria-labelledby="ollama-title">
+              <h2 id="ollama-title">Ollama: <code>~/.ollama/models</code></h2>
+              <p>The folder holds <code>blobs</code> (the model layers, each file named by its hash) and <code>manifests</code> (which blobs make up each model). Models can share blobs, so the folder size doesn’t tell you how much space removing one model frees. Remove models with Ollama’s own commands rather than by deleting blobs.</p>
+<pre class="answer-pre"><code># list installed models with their sizes
+ollama list
+
+# remove one or more models (gone from this Mac until you pull them again)
+ollama rm &lt;model&gt;
+
+# move the store: for the Ollama app on macOS, set the variable
+# with launchctl, then restart Ollama
+launchctl setenv OLLAMA_MODELS /path/to/models</code></pre>
+              <p class="answer-source">Sources: <code>ollama rm --help</code> and <code>ollama serve --help</code> (Ollama command-line client 0.33); <a href="https://docs.ollama.com/faq">Ollama FAQ</a> for the default path and <code>launchctl setenv</code>; <a href="https://docs.ollama.com/cli#remove-a-model">Ollama CLI reference</a>.</p>
+            </section>
+
+            <section class="guide-block" aria-labelledby="lmstudio-title">
+              <h2 id="lmstudio-title">LM Studio: <code>~/.lmstudio/models</code></h2>
+              <p>LM Studio keeps downloaded and imported models here, laid out as <code>publisher/model/model-file.gguf</code>. Imported models can be files you moved in yourself, including ones you can’t download again, so review each one before removing it. Remove models from My Models in LM Studio; the same view is where you change the models folder.</p>
+              <p class="answer-source">Sources: <a href="https://lmstudio.ai/docs/app/advanced/import-model">LM Studio: import models</a> for the path and layout; <a href="https://lmstudio.ai/docs/app/basics/download-model#changing-the-models-directory">LM Studio: changing the models directory</a>.</p>
+            </section>
+
+            <section class="guide-block" aria-labelledby="hf-title">
+              <h2 id="hf-title">Hugging Face: <code>~/.cache/huggingface/hub</code></h2>
+              <p>Each repo gets a folder named <code>models--&lt;org&gt;--&lt;name&gt;</code> with <code>blobs</code>, <code>refs</code> and <code>snapshots</code> inside. Old revisions stay until you remove them. <code>HF_HOME</code> moves the whole Hugging Face folder (the cache becomes <code>$HF_HOME/hub</code>), and <code>HF_HUB_CACHE</code> moves only the cache. Your login token lives in <code>~/.cache/huggingface</code> too, so remove repos from <code>hub</code> rather than the whole folder.</p>
+<pre class="answer-pre"><code># list cached repos with their sizes
+hf cache ls
+
+# preview, then remove one repo
+hf cache rm model/&lt;org&gt;/&lt;name&gt; --dry-run
+hf cache rm model/&lt;org&gt;/&lt;name&gt;
+
+# remove old revisions and unfinished downloads
+hf cache prune --dry-run</code></pre>
+              <p>Older releases of <code>huggingface_hub</code> ship <code>huggingface-cli</code> instead of <code>hf</code>; there, <code>huggingface-cli scan-cache</code> lists the cache and <code>huggingface-cli delete-cache</code> removes revisions.</p>
+              <p class="answer-source">Sources: <code>hf cache --help</code>, <code>hf cache ls --help</code>, <code>hf cache rm --help</code> (huggingface_hub 1.30); <a href="https://huggingface.co/docs/huggingface_hub/en/guides/manage-cache">Hugging Face: manage the cache</a>; <a href="https://huggingface.co/docs/huggingface_hub/en/package_reference/environment_variables">environment variables</a>; <a href="https://huggingface.co/docs/huggingface_hub/v0.30.0/en/guides/manage-cache"><code>huggingface-cli</code> in huggingface_hub 0.30</a>.</p>
+            </section>
+
+            <section class="guide-block" aria-labelledby="twice-title">
+              <h2 id="twice-title">Why the same model can sit in more than one store</h2>
+              <p>The three tools don’t share files. Pull a model in Ollama, download the same model in LM Studio, and fetch it again with a Python script, and you have three copies in three folders, often in different formats. Check each store with its own command before deciding which copy to keep.</p>
+            </section>
+
+            <section class="guide-block" aria-labelledby="measured-title">
+              <h2 id="measured-title">Measured on one developer Mac</h2>
+              <p class="answer-measured">Measured on 1 December 2026, macOS 27.3, Xcode 27.2, Apple M4 Pro, with <code>du -sh</code>.</p>
+              <div class="answer-table-wrap">
+                <table class="answer-table">
+                  <thead>
+                    <tr><th scope="col">What</th><th scope="col">Size</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">Hugging Face, <code>~/.cache/huggingface/hub</code>, 26 model repos, linked to an external drive</th><td>81 GB</td></tr>
+                    <tr><th scope="row">Ollama default folder, <code>~/.ollama/models</code></th><td>0 B</td></tr>
+                    <tr><th scope="row">Ollama models in the folder <code>OLLAMA_MODELS</code> was set to for the Ollama server process, on an external drive</th><td>24 GB</td></tr>
+                    <tr><th scope="row">LM Studio, <code>~/.lmstudio/models</code></th><td>Not measured (not installed)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="answer-note">The default Ollama folder is empty on this Mac; the models are in the folder <code>OLLAMA_MODELS</code> was set to for the Ollama server process, on an external drive, which held 24 GB. Check where <code>OLLAMA_MODELS</code> is set before trusting the size of <code>~/.ollama/models</code>.</p>
+            </section>
+
+            <section class="guide-block" aria-labelledby="remove-title">
+              <h2 id="remove-title">How to remove models safely</h2>
+              <ul class="answer-list">
+                <li><strong>Ollama.</strong> <code>ollama list</code>, then <code>ollama rm &lt;model&gt;</code>. Don’t delete files in <code>blobs</code> by hand: other models may use them.</li>
+                <li><strong>LM Studio.</strong> Review and remove models in My Models. Keep any model you imported and can’t download again.</li>
+                <li><strong>Hugging Face.</strong> <code>hf cache rm</code> with <code>--dry-run</code> first. A removed model downloads again the next time a script or app asks for it.</li>
+              </ul>
+            </section>
+
+            <section class="guide-block" aria-labelledby="andromeda-title">
+              <h2 id="andromeda-title">What Andromeda shows</h2>
+              <p>Andromeda lists the Ollama, LM Studio and Hugging Face stores with their sizes. It moves a Hugging Face cache on the Mac’s own disk to the Trash, marked “with care”; a cache linked to another drive, like the one measured here, isn’t reviewed yet. For Ollama and LM Studio models it points you to the app’s own commands instead of deleting them. For Ollama it reads only the default <code>~/.ollama/models</code> and doesn’t follow <code>OLLAMA_MODELS</code> yet, so a store moved elsewhere doesn’t appear. Free in the beta; see <a href="../../pro/">Pro for developers</a>.</p>
+            </section>
+          </div>
+
+          <nav class="answer-related" aria-labelledby="related-title">
+            <h2 id="related-title">Related</h2>
+            <ul>
+            <li><a href="../system-data-mac/">What is System Data on a Mac?</a></li>
+            <li><a href="../delete-xcode-simulator-runtimes/">How to delete Xcode simulator runtimes safely</a></li>
+            <li><a href="../../pro/">Andromeda Pro for developers: simulators, Xcode caches and local models in one list</a></li>
+            </ul>
+          </nav>
+        </article>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <div class="closing-field">
+      <footer class="frame-footer">
+        <div class="footer-plate">
+          <div class="footer-grid">
+            <div class="footer-identity">
+              <a class="brand" href="../../">
+                <img src="../../assets/icon.png" width="34" height="34" alt="">
+                <span>Andromeda</span>
+              </a>
+              <p class="footer-summary">Storage, explained. Measure what fills your Mac, track what changed, and tidy folders or archive drives with reversible plans.</p>
+              <svg class="svg-defs-hidden" width="0" height="0" aria-hidden="true">
+                <defs>
+                  <linearGradient id="andromeda-brand-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#4f9eff"/>
+                    <stop offset="56%" stop-color="#968aea"/>
+                    <stop offset="100%" stop-color="#c9c2ff"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+              <div class="footer-social" aria-label="Social media">
+                <!-- SOCIAL: add X / LinkedIn profile URLs here when ready -->
+                <a class="footer-social-link" href="https://www.facebook.com/Andromeda.macOS" target="_blank" rel="noopener noreferrer" aria-label="Andromeda on Facebook" title="Facebook">
+                  <svg class="is-fill" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+                </a>
+                <a class="footer-social-link" href="https://www.instagram.com/andromeda.macos" target="_blank" rel="noopener noreferrer" aria-label="Andromeda on Instagram" title="Instagram">
+                  <svg class="is-stroke" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="ig-dot" cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none"/></svg>
+                </a>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="footer-col-title">Product</h3>
+              <ul class="footer-list">
+                <li><a href="../../#preview">Interface preview</a></li>
+                <li><a href="../../#capabilities">Capabilities</a></li>
+                <li><a href="../../#safety">Safety</a></li>
+                <li><a href="../../guide.html">Guide</a></li>
+                <li><a href="../../#faq">FAQ</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="footer-col-title">Download &amp; Legal</h3>
+              <ul class="footer-list">
+                <li><a href="../../download.html">Download</a></li>
+                <li><a href="../../download.html#pricing">Pricing</a></li>
+                <li><a href="../../pro/">Pro for developers</a></li>
+                <li><a href="../system-data-mac/">Answers</a></li>
+                <li><button class="footer-link-btn" type="button" data-legal-open="privacy">Privacy Policy</button></li>
+                <li><button class="footer-link-btn" type="button" data-legal-open="terms">Terms &amp; Conditions</button></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <!-- Legal Modal (Privacy Policy & Terms & Conditions) -->
+  <div class="modal-backdrop" id="legal-modal" hidden role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <div class="tier-kicker" id="legal-modal-kicker">Andromeda Legal</div>
+          <h2 class="modal-title" id="legal-modal-title">Privacy Policy</h2>
+        </div>
+        <button class="modal-close" type="button" id="legal-modal-close" aria-label="Close">✕</button>
+      </div>
+      <div id="legal-modal-body" class="modal-note"></div>
+      <button class="btn-primary" type="button" id="legal-modal-done">Close</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      /* Mobile nav drawer */
+      const navMenuBtn = document.getElementById('nav-menu-btn');
+      const mobileNavDrawer = document.getElementById('mobile-nav-drawer');
+
+      if (navMenuBtn && mobileNavDrawer) {
+        navMenuBtn.addEventListener('click', () => {
+          const open = navMenuBtn.getAttribute('aria-expanded') === 'true';
+          navMenuBtn.setAttribute('aria-expanded', String(!open));
+          mobileNavDrawer.hidden = open;
+        });
+        mobileNavDrawer.querySelectorAll('a').forEach((a) => {
+          a.addEventListener('click', () => {
+            navMenuBtn.setAttribute('aria-expanded', 'false');
+            mobileNavDrawer.hidden = true;
+          });
+        });
+      }
+
+      /* Legal Modal (Privacy Policy & Terms & Conditions) */
+      const legalModal = document.getElementById('legal-modal');
+      const legalTitle = document.getElementById('legal-modal-title');
+      const legalBody = document.getElementById('legal-modal-body');
+      const legalDocs = {
+        privacy: {
+          title: 'Privacy Policy',
+          body: 'Andromeda performs all disk scanning, duplicate matching, OCR content indexing, folder organization, and drive cataloging locally on your Mac. The application contains no usage analytics, telemetry, or crash-reporting trackers, and never uploads filenames or folder structures. Andromeda itself collects no personal data.'
+        },
+        terms: {
+          title: 'Terms & Conditions',
+          body: 'Andromeda is free during the beta. At 1.0 a Personal licence costs $9.99 once for up to 3 Macs; anyone who installs before 1.0 gets that licence free. The software is provided as-is as a signed, notarized macOS application.'
+        }
+      };
+
+      function closeLegal() {
+        if (legalModal) legalModal.hidden = true;
+      }
+
+      document.querySelectorAll('[data-legal-open]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const doc = legalDocs[btn.getAttribute('data-legal-open')];
+          if (!doc || !legalModal) return;
+          legalTitle.textContent = doc.title;
+          legalBody.textContent = doc.body;
+          legalModal.hidden = false;
+        });
+      });
+
+      const legalClose = document.getElementById('legal-modal-close');
+      const legalDone = document.getElementById('legal-modal-done');
+      if (legalClose) legalClose.addEventListener('click', closeLegal);
+      if (legalDone) legalDone.addEventListener('click', closeLegal);
+      if (legalModal) {
+        legalModal.addEventListener('click', (e) => {
+          if (e.target === legalModal) closeLegal();
+        });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && legalModal && !legalModal.hidden) closeLegal();
+      });
+    })();
+  </script>
+</body>
+</html>
