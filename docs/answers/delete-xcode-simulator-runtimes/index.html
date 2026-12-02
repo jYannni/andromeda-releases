@@ -42,19 +42,18 @@
   <a class="skip" href="#main">Skip to content</a>
 
   <div class="nav-wrap">
+    <a class="nav-announce" href="../../pro/#presale"><span class="nav-announce-long">New · <b>Andromeda Pro for developers</b><span>, pre-order at $19 →</span></span><span class="nav-announce-short">New · Andromeda Pro, pre-order $19 →</span></a>
     <header class="floating-nav" id="floating-nav" aria-label="Site">
       <a class="brand" href="../../">
         <img src="../../assets/icon.png" width="28" height="28" alt="">
         <span>Andromeda</span>
       </a>
-      <div class="section-switch" aria-label="Site sections">
-        <a href="../../">Andromeda</a>
-        <a href="../../pro/">Pro for developers</a>
-      </div>
-      <nav class="nav-links" aria-label="Answers">
-        <a href="../system-data-mac/">System Data</a>
-        <a href="../delete-xcode-simulator-runtimes/" aria-current="page">Simulator runtimes</a>
-        <a href="../ollama-lm-studio-model-locations/">Model stores</a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="../../#capabilities">Capabilities</a>
+        <a href="../../#safety">Safety</a>
+        <a href="../../download.html#pricing">Pricing</a>
+        <a href="../../guide.html">Guide</a>
+        <a href="../../#faq">FAQ</a>
       </nav>
       <div class="nav-end">
         <a class="btn-compact" href="../../download.html">Download now</a>
@@ -65,11 +64,12 @@
       </div>
     </header>
     <nav class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Mobile navigation" hidden>
-      <a href="../../">Andromeda</a>
+      <a href="../../#capabilities">Capabilities</a>
+      <a href="../../#safety">Safety</a>
+      <a href="../../download.html#pricing">Pricing</a>
+      <a href="../../guide.html">Guide</a>
+      <a href="../../#faq">FAQ</a>
       <a href="../../pro/">Pro for developers</a>
-      <a href="../system-data-mac/">System Data</a>
-      <a href="../delete-xcode-simulator-runtimes/" aria-current="page">Simulator runtimes</a>
-      <a href="../ollama-lm-studio-model-locations/">Model stores</a>
       <a class="mobile-nav-cta" href="../../download.html">Download now</a>
     </nav>
   </div>
@@ -307,6 +307,13 @@ xcrun simctl delete unavailable</code></pre>
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && legalModal && !legalModal.hidden) closeLegal();
       });
+    })();
+  </script>
+  <script>
+    (function () {
+      function sync() { document.documentElement.classList.toggle('nav-scrolled', (window.scrollY || 0) > 24); }
+      window.addEventListener('scroll', sync, { passive: true });
+      sync();
     })();
   </script>
 </body>

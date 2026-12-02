@@ -21,18 +21,16 @@
   <a class="skip" href="#main">Skip to content</a>
 
   <div class="nav-wrap">
+    <a class="nav-announce" href="pro/#presale"><span class="nav-announce-long">New · <b>Andromeda Pro for developers</b><span>, pre-order at $19 →</span></span><span class="nav-announce-short">New · Andromeda Pro, pre-order $19 →</span></a>
     <header class="floating-nav" id="floating-nav" aria-label="Site">
       <a class="brand" href="./">
         <img src="assets/icon.png" width="28" height="28" alt="">
         <span>Andromeda</span>
       </a>
-      <div class="section-switch" aria-label="Site sections">
-        <a href="./" aria-current="page">Andromeda</a>
-        <a href="./pro/">Pro for developers</a>
-      </div>
       <nav class="nav-links" aria-label="Main">
         <a href="./#capabilities">Capabilities</a>
         <a href="./#safety">Safety</a>
+        <a href="download.html#pricing">Pricing</a>
         <a href="guide.html" aria-current="page">Guide</a>
         <a href="./#faq">FAQ</a>
       </nav>
@@ -45,12 +43,12 @@
       </div>
     </header>
     <nav class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Mobile navigation" hidden>
-      <a href="./" aria-current="page">Andromeda</a>
-      <a href="./pro/">Pro for developers</a>
       <a href="./#capabilities">Capabilities</a>
       <a href="./#safety">Safety</a>
+      <a href="download.html#pricing">Pricing</a>
       <a href="guide.html" aria-current="page">Guide</a>
       <a href="./#faq">FAQ</a>
+      <a href="pro/">Pro for developers</a>
       <a class="mobile-nav-cta" href="download.html">Download now</a>
     </nav>
   </div>
@@ -486,6 +484,7 @@
         const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
         if (progressBar) progressBar.style.transform = 'scaleX(' + Math.min(1, Math.max(0, y / max)) + ')';
         if (floatingNav) floatingNav.classList.toggle('is-scrolled', y > 24);
+        document.documentElement.classList.toggle('nav-scrolled', y > 24);
       }
       window.addEventListener('scroll', onScroll, { passive: true });
       onScroll();

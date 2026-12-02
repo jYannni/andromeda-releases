@@ -2,7 +2,7 @@
 
 **Storage, explained.** See what takes up space on your Mac, understand System Data, and review what you want to clean up, organize, or archive.
 
-[Download for Mac](https://github.com/jYannni/andromeda-releases/releases/latest) · [All releases](https://github.com/jYannni/andromeda-releases/releases) · [Videos](#videos) · [Pricing](#planned-pricing)
+[Download for Mac](https://github.com/jYannni/andromeda-releases/releases/latest) · [All releases](https://github.com/jYannni/andromeda-releases/releases) · [Videos](#videos) · [Pricing](#pricing)
 
 ![Andromeda Overview showing how much space each category uses, including System Data and unaccounted space](docs/demos/overview.webp)
 
@@ -36,16 +36,18 @@ Andromeda requires **Apple silicon and macOS 26 or later**.
 
 The workflow demos use sample files and show builds recorded under the former DiskPlain name.
 
-## Planned pricing
+## Pricing
 
-| Licences | Price |
-| ---: | ---: |
-| 1 | €1.99 |
-| 2 | €3.49 |
-| 5 | €6.99 |
-| 10 | €9.99 |
+Free in the beta. $9.99 once at 1.0.
 
-The current downloads are available at no charge. These prices are for the future paid edition.
+| Plan | Price | What you get |
+| --- | --- | --- |
+| Beta (now) | Free | Everything in the current build. Install before 1.0 and you get a Personal licence free, same terms as a paid one. |
+| Personal (at 1.0) | $9.99 once | You, on up to 3 Macs. All 1.x updates. |
+| Team (at 1.0) | $9.99 per seat | Choose seats at checkout. 10+ seats: email andromeda@yankothomson.com. |
+| Pro (planned for early 2027) | $19 founder's price, $29 after launch | Shows which folders and projects exist only on this Mac. Includes a Personal licence. |
+
+Scanning, explanations and how to remove each item stay free. From 1.0, one-click cleanup, archiving and organising need a licence. See [pricing](https://andromeda.yankothomson.com/download.html#pricing) and [Pro for developers](https://andromeda.yankothomson.com/pro/).
 
 ## Source and licence
 
